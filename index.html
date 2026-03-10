@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kontakt Ro'yxati</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <h1>Kontakt<span>.</span>List</h1>
+      <p id="contact-count">0 ta kontakt saqlangan</p>
+    </div>
+    <button class="theme-btn" id="themeBtn" title="Mavzuni almashtirish">
+      <span class="theme-icon sun">☀️</span>
+      <span class="theme-icon moon">🌙</span>
+    </button>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" id="tab-contacts" onclick="switchTab('contacts')">
+      👥 Kontaktlar <span class="badge" id="badge-contacts">0</span>
+    </button>
+    <button class="tab" id="tab-trash" onclick="switchTab('trash')">
+      🗑️ Axlat <span class="badge" id="badge-trash">0</span>
+    </button>
+  </div>
+
+  <!-- ADD FORM -->
+  <div class="form-card" id="form-section">
+    <div class="form-title">Yangi kontakt qo'shish</div>
+    <div class="input-group">
+      <span class="icon">👤</span>
+      <input type="text" id="inputName" placeholder="Ism kiriting (masalan: Jasur)" maxlength="40"/>
+    </div>
+    <div class="input-group">
+      <span class="icon">📞</span>
+      <input type="tel" id="inputPhone" placeholder="Telefon raqami (+998 90 123 45 67)" maxlength="20"/>
+    </div>
+    <button class="add-btn" onclick="addContact()">
+      ➕ Kontakt qo'shish
+    </button>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-bar" id="search-section">
+    <div class="input-group">
+      <span class="icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Kontakt izlash (ism yoki raqam)..." oninput="renderContacts()"/>
+    </div>
+  </div>
+
+  <!-- CONTACTS SECTION -->
+  <div class="section" id="contacts-section">
+    <div class="section-header">
+      <span class="section-label">Kontaktlar</span>
+    </div>
+    <div class="contacts-list" id="contacts-list"></div>
+  </div>
+
+  <!-- TRASH SECTION -->
+  <div class="section hidden" id="trash-section">
+    <div class="section-header">
+      <span class="section-label">Axlat qutig'i</span>
+      <button class="clear-trash-btn" onclick="clearTrash()">Hammasini o'chirish</button>
+    </div>
+    <div class="contacts-list" id="trash-list"></div>
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
